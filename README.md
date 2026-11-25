@@ -12,7 +12,7 @@ The stack is what the brief asked for: **TypeScript, Express, BullMQ on Redis, P
 
 ## Run it
 
-You need **Node 22 or newer** (I used 26), **pnpm**, and **Docker** for Postgres, Redis and Elasticsearch.
+You need a recent **Node** (I developed on v26; I haven't tried older versions), **pnpm**, and **Docker** for Postgres, Redis and Elasticsearch.
 
 ```bash
 pnpm install
@@ -204,9 +204,9 @@ gantt
   dateFormat HH:mm
   axisFormat %H:%M
   section Sender hour windows
-  10:xx window, 3 emails :a1, 10:40, 20m
-  11:xx window, 3 emails :a2, 11:00, 60m
-  12:xx window, 2 emails :a3, 12:00, 60m
+  Hour 10 - 3 emails go out :a1, 10:40, 20m
+  Hour 11 - 3 emails go out :a2, 11:00, 60m
+  Hour 12 - last 2 emails :a3, 12:00, 60m
 ```
 
 **1000+ emails at the same moment.** All their jobs become ready together. Concurrency limits how many run in parallel. The slot key lines each sender up at one email per 2 seconds. Whatever doesn't fit in this hour rolls into the following hours, in order. Jobs are inserted in chunks of 500, so memory stays bounded. I ran this with 1000 emails and two worker processes: each was sent exactly once, none exceeded the cap, and the sends respected the minimum gap.
