@@ -26,9 +26,19 @@ I built this for the ReachInbox full-stack assignment. You write one message, pa
 
 The stack is what the brief asked for: **TypeScript, Express, BullMQ on Redis, Postgres, Ethereal SMTP** on the backend and **React + Tailwind** on the front. I added Elasticsearch search, a live Bull Board, Slack alerts and Google login on top, because the brief lists them too.
 
-**Contents:** [Demo video](#demo-video) · [Run it](#run-it) · [Env variables](#environment-variables) · [Ethereal](#setting-up-ethereal-email) · [Google and Slack](#google-and-slack-real-oauth) · [How it works](#how-it-works) · [Features](#what-i-built-mapped-to-the-brief) · [Trade-offs](#assumptions-shortcuts-and-trade-offs)
+**Contents:** [Demo video](#demo-video) · [Live demo](#live-demo) · [Run it](#run-it) · [Env variables](#environment-variables) · [Ethereal](#setting-up-ethereal-email) · [Google and Slack](#google-and-slack-real-oauth) · [How it works](#how-it-works) · [Features](#what-i-built-mapped-to-the-brief) · [Trade-offs](#assumptions-shortcuts-and-trade-offs)
 
 ---
+
+## Live demo
+
+**https://debug-rumbling-tribune.ngrok-free.dev**
+
+This instance runs on my own machine and is exposed through an ngrok tunnel, because I could not get a free host that can run an always-on worker, Redis with persistence and Elasticsearch together. It is up while my laptop is on. If it is down, the [demo video](#demo-video) shows the same flows.
+
+- ngrok shows a one-time "You are about to visit" page the first time. Click **Visit Site**.
+- Sign in with Google. The Google app may still be in testing mode: if you see "Access blocked", tell me your Google address and I will add you as a test user.
+- Scheduling sends real SMTP to Ethereal, so nothing is delivered to a real inbox. Slack alerts go to my Slack workspace.
 
 ## Run it
 
@@ -58,6 +68,16 @@ pnpm --filter @reachinbox/api start
 pnpm --filter @reachinbox/worker start     # start as many of these as you like
 pnpm --filter @reachinbox/web dev
 ```
+
+### Hosting it yourself through ngrok
+
+This is how the live demo above runs. It serves the **built** web app (not the Vite dev server) and proxies `/api` to the api, so everything is one origin.
+
+1. In `.env` set `NODE_ENV=production`, and set `WEB_ORIGIN`, `API_PUBLIC_URL` to your https ngrok URL and `WEB_ALLOWED_HOSTS` to its host name (for example `your-name.ngrok-free.dev`).
+2. Register `<your url>/api/auth/google/callback` in Google Cloud (and `<your url>/api/integrations/slack/callback` in Slack).
+3. Start everything: `pnpm hosted` (builds the web app, then runs the api, the worker and the web server on port 5173).
+4. In another terminal: `ngrok http 5173 --url https://your-name.ngrok-free.dev`.
+
 
 Other commands: `pnpm typecheck`, `pnpm lint`, `pnpm infra:down`, `pnpm es:backfill [--recreate]` (rebuild the search index from Postgres).
 
@@ -331,7 +351,7 @@ I'd rather list these than have you find them.
 
 **Tests.** During development I ran 173 Vitest tests and 14 Playwright browser tests against real Postgres, Redis and Elasticsearch, including a kill-the-worker test and a 1000-email load test. I left them out of this repository on purpose, so it only contains what runs the product.
 
-**Not done:** hosted deployment. It runs locally with Docker Compose and, for Slack, a tunnel.
+**Hosting.** There is no cloud deployment. The live demo runs from my machine through an ngrok tunnel (see [Live demo](#live-demo)), so it is only up while my laptop is on.
 
 ## Project layout
 

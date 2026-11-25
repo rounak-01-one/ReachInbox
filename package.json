@@ -13,7 +13,8 @@
     "db:generate": "pnpm --filter @reachinbox/core db:generate",
     "db:migrate": "pnpm --filter @reachinbox/core db:migrate",
     "seed:senders": "pnpm --filter @reachinbox/core seed:senders",
-    "es:backfill": "pnpm --filter @reachinbox/core es:backfill"
+    "es:backfill": "pnpm --filter @reachinbox/core es:backfill",
+    "hosted": "pnpm --filter @reachinbox/web build && pnpm --parallel --filter @reachinbox/api --filter @reachinbox/worker --filter @reachinbox/web start"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
