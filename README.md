@@ -1,12 +1,32 @@
 # Tempo: an email scheduler that doesn't lose or double-send mail
 
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white)
+![BullMQ](https://img.shields.io/badge/BullMQ-Redis-DC382D?logo=redis&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![Elasticsearch](https://img.shields.io/badge/Elasticsearch-005571?logo=elasticsearch&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
+
+> **[Watch the 5-minute demo video](https://drive.google.com/file/d/1XLBgooJtRH8mVByhwBrw8TjD9F0OEOBz/view?usp=sharing)**: scheduling, the dashboard, a server restart with nothing lost, and rate limiting under load.
+
 I built this for the ReachInbox full-stack assignment. You write one message, paste or upload a list of addresses, pick a start time, and Tempo sends one email per recipient, spaced out, under an hourly cap, from a pool of senders. If the server dies in the middle, the emails that were waiting are still sent at the right time, and none of them is sent twice.
 
 ![Compose page](docs/screenshots/compose.png)
 
+## Demo video
+
+[Watch it on Google Drive](https://drive.google.com/file/d/1XLBgooJtRH8mVByhwBrw8TjD9F0OEOBz/view?usp=sharing). In under five minutes it shows:
+
+1. **Real Google login** and the dashboard header (name, email, avatar, logout).
+2. **Creating a scheduled campaign** from an uploaded CSV, then the **Scheduled** and **Sent** tabs, search and the email detail view.
+3. **The restart scenario:** six emails scheduled ahead, the api and worker killed, started again, and every email still sent once at the right time.
+4. **Rate limiting and delay under load:** a sender capped at 10 an hour with 40 recipients, the minimum 2 second gap between sends, the overflow pushed into the next hour (not dropped), and the live Slack alert.
+5. **1000 emails scheduled at once**, visible in the dashboard and in Bull Board.
+
 The stack is what the brief asked for: **TypeScript, Express, BullMQ on Redis, Postgres, Ethereal SMTP** on the backend and **React + Tailwind** on the front. I added Elasticsearch search, a live Bull Board, Slack alerts and Google login on top, because the brief lists them too.
 
-**Contents:** [Run it](#run-it) · [Env variables](#environment-variables) · [Ethereal](#setting-up-ethereal-email) · [Google and Slack](#google-and-slack-real-oauth) · [How it works](#how-it-works) · [Features](#what-i-built-mapped-to-the-brief) · [Trade-offs](#assumptions-shortcuts-and-trade-offs)
+**Contents:** [Demo video](#demo-video) · [Run it](#run-it) · [Env variables](#environment-variables) · [Ethereal](#setting-up-ethereal-email) · [Google and Slack](#google-and-slack-real-oauth) · [How it works](#how-it-works) · [Features](#what-i-built-mapped-to-the-brief) · [Trade-offs](#assumptions-shortcuts-and-trade-offs)
 
 ---
 
