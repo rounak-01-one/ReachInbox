@@ -1,0 +1,77 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/schibsted-grotesk';
+@import '@fontsource-variable/doto';
+@import './tokens.css';
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-spruce);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    min-height: 100dvh;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-pine);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  button,
+  [role='button'],
+  a {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Dot-matrix numerals: time only, never small. */
+.font-dot {
+  font-family: var(--font-dot);
+  font-variation-settings: 'ROND' 100;
+  letter-spacing: 0.02em;
+}
+
+/* Editor content (TipTap renders plain HTML). */
+.prose-mail {
+  line-height: 1.6;
+  font-size: 15px;
+}
+.prose-mail p { margin: 0 0 0.75em; }
+.prose-mail h1 { font-size: 1.5em; font-weight: 600; margin: 0.6em 0 0.4em; }
+.prose-mail h2 { font-size: 1.25em; font-weight: 600; margin: 0.6em 0 0.4em; }
+.prose-mail h3 { font-size: 1.1em; font-weight: 600; margin: 0.6em 0 0.4em; }
+.prose-mail ul { list-style: disc; padding-left: 1.4em; margin: 0 0 0.75em; }
+.prose-mail ol { list-style: decimal; padding-left: 1.4em; margin: 0 0 0.75em; }
+.prose-mail blockquote { border-left: 3px solid var(--color-line); padding-left: 1em; color: var(--color-slate); margin: 0 0 0.75em; }
+.prose-mail a { color: var(--color-pine); text-decoration: underline; }
+.prose-mail code { background: var(--color-paper); padding: 0.1em 0.35em; border-radius: 4px; }
+.prose-mail .is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: var(--color-slate);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@keyframes shimmer {
+  to { background-position: -200% 0; }
+}
+@keyframes row-in {
+  from { background-color: var(--color-mint); }
+}
+@keyframes grow {
+  from { transform: scaleX(0); }
+}
+.animate-row-in { animation: row-in 2.4s ease-out; }

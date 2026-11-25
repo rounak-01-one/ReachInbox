@@ -1,0 +1,23 @@
+/* Design tokens: the colour palette and type scale used across the app. */
+@theme {
+  --color-paper: #f6f8f6;
+  --color-surface: #ffffff;
+  --color-spruce: #14302a;
+  --color-slate: #5b6b64;
+  --color-line: #dfe6e1;
+  --color-pine: #0b7a3e;
+  --color-pine-deep: #086131;
+  --color-signal: #19b15e;
+  --color-mint: #e7f5ec;
+  --color-amber: #9a5200;
+  --color-amber-wash: #fdf0df;
+  --color-brick: #b3341f;
+  --color-brick-wash: #fbe9e6;
+
+  --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-dot: 'Doto Variable', 'Schibsted Grotesk Variable', ui-monospace, monospace;
+
+  --radius-input: 10px;
+  --radius-panel: 16px;
+  --shadow-lift: 0 1px 2px rgb(20 48 42 / 0.06), 0 8px 24px -6px rgb(20 48 42 / 0.14);
+}

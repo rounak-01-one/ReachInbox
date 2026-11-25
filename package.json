@@ -1,0 +1,26 @@
+{
+  "name": "reachinbox",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @reachinbox/api --filter @reachinbox/worker --filter @reachinbox/web dev",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "infra:up": "docker compose up -d --wait",
+    "infra:down": "docker compose down",
+    "db:generate": "pnpm --filter @reachinbox/core db:generate",
+    "db:migrate": "pnpm --filter @reachinbox/core db:migrate",
+    "seed:senders": "pnpm --filter @reachinbox/core seed:senders",
+    "es:backfill": "pnpm --filter @reachinbox/core es:backfill"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.6",
+    "eslint": "^10.15.0",
+    "prettier": "^3.10.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.73.0"
+  }
+}
